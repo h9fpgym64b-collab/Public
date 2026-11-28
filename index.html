@@ -793,15 +793,16 @@ function openDetail(id){
   ];
   (p.spec || []).forEach(r => rows.push(r));
   rows.push(['재고', p.soldout ? '품절 — 재입고 문의' : '판매 중']);
-  if (!p.url) rows.push(['상품번호', p.id]);
+  if (!p.url && /^\d+$/.test(p.id)) rows.push(['상품번호', p.id]);
   if (p.review && p.review.count){
     rows.push(['리뷰', (p.review.score ? p.review.score + '점 · ' : '') + p.review.count + '건']);
   }
   $('#detailSpec').innerHTML = rows.map(([k,v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
   $('#detailAdd').textContent = p.soldout ? '재입고 문의 담기' : '견적 담기';
+  const hasLink = !!p.url || /^\d+$/.test(p.id);
   $('#detailLink').href = p.url || ('https://smartstore.naver.com/universalcaffe/products/' + p.id);
   $('#detailLink').textContent = p.url ? '제조사 제품 페이지' : '스마트스토어에서 보기';
-  $('#detailLink').hidden = !p.url && !/^\d+$/.test(p.id);
+  $('#detailLink').style.display = hasLink ? '' : 'none';
   showOverlay('#detailOverlay');
 }
 
