@@ -256,6 +256,23 @@
   .pkg-info ul li{font-size:12px;color:#D6D3D1;background:rgba(250,248,245,.08);border:1px solid rgba(250,248,245,.10);border-radius:6px;padding:4px 9px}
   @media(max-width:860px){.pkg{grid-template-columns:1fr;padding:30px}}
 
+  /* ---------- b2b ---------- */
+  .b2b{background:var(--cream)}
+  .b2b .svc-grid{margin-top:8px}
+  .b2b .svc{background:#fff;display:flex;flex-direction:column}
+  .b2b .svc .ico{font-weight:800;font-size:13.5px;letter-spacing:.06em}
+  .b2b .svc h3{margin-bottom:10px}
+  .b2b .svc p{font-size:13.5px}
+  .b2b .svc ol{margin-bottom:18px}
+  .b2b-link{margin-top:auto;font-size:13px;font-weight:700;color:var(--bronze);display:inline-flex;align-items:center;gap:5px}
+  .b2b-link:hover{color:var(--bronze-l)}
+  .b2b-cta{margin-top:26px;background:var(--ink);color:var(--cream);border-radius:20px;padding:26px 30px;display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap}
+  .b2b-cta p{display:flex;flex-direction:column;gap:6px;margin:0}
+  .b2b-cta b{font-size:16.5px;font-weight:800;letter-spacing:-.02em;color:var(--cream)}
+  .b2b-cta span{font-size:13.5px;color:#C7C2BC}
+  .b2b-btns{display:flex;gap:10px;flex-wrap:wrap}
+  @media(max-width:640px){.b2b-cta{padding:22px 20px}}
+
   /* ---------- contact ---------- */
   .contact{background:linear-gradient(180deg,#F7F4EF 0%,var(--cream) 100%);border-top:1px solid var(--line);padding-bottom:84px}
   .contact-card{background:#fff;border:1px solid var(--line);border-radius:28px;padding:40px;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;box-shadow:var(--shadow-sm)}
@@ -452,6 +469,7 @@
       <a href="#catalog">제품 카탈로그</a>
       <a href="#service">설치 · AS</a>
       <a href="#package">카페창업 패키지</a>
+      <a href="#b2b">B2B · 프랜차이즈</a>
       <a href="#contact">오시는 길 · 문의</a>
     </nav>
     <div class="nav-cta">
@@ -579,6 +597,63 @@
     </div>
   </section>
 
+  <section class="sec b2b" id="b2b">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="sec-kicker">B2B · Franchise</div>
+          <h2>매장을 여러 곳 운영하시거나,<br>창업을 준비 중이라면 이렇게 도와드립니다.</h2>
+          <p>카페·베이커리 창업자와 매장 운영자를 위해 원두 공급부터 장비 도입, 설치와 사후관리까지 한 창구에서 상담합니다. 문의가 가장 많은 세 가지 방식으로 정리했습니다.</p>
+        </div>
+      </div>
+      <div class="svc-grid">
+        <div class="svc reveal">
+          <div class="ico">01</div>
+          <h3>원두 + 장비 결합 상담</h3>
+          <p>알프레도·크레마오로 같은 정기 원두 공급에 BFC 커피머신·파인밀 그라인더를 매장 규모에 맞춰 함께 구성합니다. 장비와 원두를 따로 알아보지 않으셔도 되도록 초기 부담을 낮춘 맞춤 패키지로 제안드립니다.</p>
+          <ol>
+            <li>매장 면적·판매량 기준 장비 구성 제안</li>
+            <li>정기 원두 공급 물량·주기 상담</li>
+            <li>장비와 원두를 합친 견적서 발행</li>
+          </ol>
+          <a class="b2b-link" href="#contact">이 항목 상담하기 →</a>
+        </div>
+        <div class="svc reveal">
+          <div class="ico">02</div>
+          <h3>렌탈 분납 · 맞춤 견적 지원</h3>
+          <p>수천만 원대 에스프레소 머신이나 라이녹스 콤비오븐처럼 초기 목돈이 큰 장비도 월 분납(렌탈) 또는 일시불 맞춤 견적으로 도입할 수 있도록 상담을 도와드립니다. 매장 예산과 회수 계획에 맞춰 조건을 함께 정리합니다.</p>
+          <ol>
+            <li>일시불·월 분납(렌탈) 조건 비교 상담</li>
+            <li>예산에 맞는 대안 장비 제안</li>
+            <li>계약 조건은 상담 후 서면으로 안내</li>
+          </ol>
+          <a class="b2b-link" href="#contact">이 항목 상담하기 →</a>
+        </div>
+        <div class="svc reveal">
+          <div class="ico">03</div>
+          <h3>원스톱 설치 · 사후관리(AS)</h3>
+          <p>원두, 에스프레소 머신, 그라인더, 라이녹스 콤비오븐까지 한 창구에서 상담합니다. 협력 파트너 네트워크와 함께 설치와 사용 안내, 그 이후 사후관리까지 이어서 책임지는 구조입니다.</p>
+          <ol>
+            <li>납품·설치·세팅 일정 통합 조율</li>
+            <li>현장 사용 교육과 매뉴얼 안내</li>
+            <li>정기 점검·소모품·AS 접수</li>
+          </ol>
+          <a class="b2b-link" href="#contact">이 항목 상담하기 →</a>
+        </div>
+      </div>
+      <div class="b2b-cta reveal">
+        <p>
+          <b>B2B · 프랜차이즈 도입 문의</b>
+          <span>매장 수, 오픈 일정, 예산을 알려 주시면 구성과 견적을 정리해 드립니다.</span>
+        </p>
+        <div class="b2b-btns">
+          <button class="btn btn-bronze" type="button" data-open-cart>견적 요청하기</button>
+          <a class="btn btn-line" href="#contact">오시는 길 · 연락처</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="sec contact" id="contact">
     <div class="wrap">
       <div class="contact-card reveal">
@@ -641,6 +716,7 @@
           <li><a href="tel:01092943554">H. 010-9294-3554</a></li>
           <li>F. 0504-404-3554</li>
           <li><a href="mailto:hjkms@naver.com">hjkms@naver.com</a></li>
+          <li><a href="#b2b">B2B · 프랜차이즈 상담</a></li>
           <li><a href="https://smartstore.naver.com/universalcaffe" target="_blank" rel="noopener">네이버 스마트스토어</a></li>
           <li><a href="http://universalcaffe.co.kr/" target="_blank" rel="noopener">universalcaffe.co.kr</a></li>
         </ul>
