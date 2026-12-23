@@ -177,25 +177,59 @@
   .result-line b{color:var(--ink);font-weight:700}
   .result-line .hint{font-size:12.5px;color:#A8A29E}
 
-  /* ---------- 커피머신 브랜드 필터 · 브랜드별 섹션 ---------- */
+  /* ---------- 브랜드별 목차 · 필터 ---------- */
   .brandwrap{flex:1 1 100%;min-width:0}
-  .brandbar{display:flex;flex-wrap:wrap;gap:7px}
-  .brand-chip{flex:none;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line-2);background:#fff;color:var(--ink-3);border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:600;line-height:1.3;transition:border-color .18s,background .18s,color .18s}
+  .brand-row{display:flex;align-items:center;gap:8px;min-width:0}
+  .brand-lbl{flex:none;font-size:11px;letter-spacing:.12em;color:var(--bronze);font-weight:700;white-space:nowrap}
+  .brandbar{display:flex;flex-wrap:wrap;gap:6px;min-width:0;flex:1 1 auto}
+  .brand-chip{flex:none;display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line-2);background:#fff;color:var(--ink-3);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:600;line-height:1.3;transition:border-color .18s,background .18s,color .18s}
   .brand-chip .n{font-size:11px;font-weight:600;color:var(--muted)}
   .brand-chip:hover{border-color:var(--bronze);color:var(--bronze)}
   .brand-chip[aria-pressed="true"]{background:var(--bronze);border-color:var(--bronze);color:#fff}
-  .brand-chip[aria-pressed="true"] .n{color:rgba(255,255,255,.88)}
-  .brand-chip:focus-visible{outline:2px solid var(--bronze);outline-offset:2px}
+  .brand-chip[aria-pressed="true"] .n{color:rgba(255,255,255,.9)}
+  .brand-chip:focus-visible,.brand-toggle:focus-visible,.brand-close:focus-visible,.reset-filters:focus-visible,.b-top:focus-visible{outline:2px solid var(--bronze);outline-offset:2px}
+  .brand-toggle{flex:none;display:inline-flex;align-items:center;gap:5px;border:1px dashed var(--line-2);background:var(--cream);color:var(--ink-3);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700;line-height:1.3;white-space:nowrap;transition:border-color .18s,color .18s,background .18s}
+  .brand-toggle:hover{border-color:var(--bronze);color:var(--bronze);background:#fff}
+  .brand-toggle[aria-expanded="true"]{border-style:solid;border-color:var(--bronze);color:var(--bronze);background:var(--bronze-soft)}
+  .brand-toggle .n{font-size:11px;font-weight:700;color:var(--muted)}
+  .brand-toggle[aria-expanded="true"] .n{color:var(--bronze)}
+  .brand-toggle .ar{display:inline-block;font-size:10px;line-height:1;transition:transform .2s}
+  .brand-toggle[aria-expanded="true"] .ar{transform:rotate(180deg)}
+  .brand-full{margin-top:9px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:var(--shadow-sm);animation:fadeIn .18s ease}
+  .brand-full-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .brand-full-head .brand-search{flex:0 1 230px;min-width:150px}
+  .brand-full-head .brand-search input{width:100%;padding:7px 32px 7px 34px;font-size:13px}
+  .brand-full-head .brand-search svg{left:12px;width:14px;height:14px}
+  .brand-full-meta{font-size:12px;color:var(--muted);margin-right:auto}
+  .brand-close{flex:none;font-size:12.5px;font-weight:700;color:var(--ink-3);border:1px solid var(--line-2);border-radius:999px;padding:5px 12px;background:var(--cream)}
+  .brand-close:hover{border-color:var(--ink);color:var(--ink)}
+  .brand-grid{display:flex;flex-wrap:wrap;gap:6px;max-height:236px;overflow:auto;overscroll-behavior:contain;padding:2px;scrollbar-width:thin}
+  .brand-grid .brand-chip{padding:5px 11px;font-size:12px}
+  .brand-grid .brand-chip .n{font-size:10.5px}
+  .brand-empty{font-size:12.5px;color:var(--muted);padding:8px 2px 2px}
+  .controls.brand-open{position:static}
+  .reset-filters{margin-left:8px;border:1px solid var(--bronze);color:var(--bronze);background:var(--bronze-soft);border-radius:999px;padding:3px 11px;font-size:11.5px;font-weight:700;line-height:1.5;vertical-align:1px;transition:background .18s,color .18s}
+  .reset-filters:hover{background:var(--bronze);color:#fff}
   #grid.brand-groups{display:block}
   .brand-sec{margin:0 0 34px}
   .brand-sec:last-child{margin-bottom:0}
   .brand-head{display:flex;align-items:baseline;gap:10px;margin:0 0 14px;padding-bottom:9px;border-bottom:1px solid var(--line-2)}
   .brand-head h3{font-size:16.5px;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
   .brand-head .bn{font-size:12.5px;font-weight:600;color:var(--muted)}
+  .brand-head .b-top{margin-left:auto;font-size:11.5px;font-weight:600;color:var(--muted);padding:2px 4px}
+  .brand-head .b-top:hover{color:var(--bronze)}
   @media(max-width:900px){
+    .brand-row{flex-wrap:nowrap}
     .brandbar{flex-wrap:nowrap;overflow-x:auto;padding:2px 0;scrollbar-width:none;-webkit-overflow-scrolling:touch}
     .brandbar::-webkit-scrollbar{display:none}
+    .brand-lbl{display:none}
     .brand-sec{margin-bottom:26px}
+  }
+  @media(max-width:680px){
+    .brand-full-head .brand-search{flex:1 1 100%}
+    .brand-full{padding:10px 10px 8px}
+    .brand-grid{max-height:210px}
+    .reset-filters{margin-left:4px}
   }
 
   /* ---------- cards ---------- */
@@ -519,8 +553,27 @@
     <div class="controls">
       <div class="wrap controls-in">
         <div class="tabs" role="tablist" id="tabs" aria-label="제품 분류"></div>
-        <div class="brandwrap" id="brandWrap" hidden>
-          <div class="brandbar" id="brandBar" role="group" aria-label="커피머신 브랜드별 보기"></div>
+        <div class="brandwrap" id="brandWrap">
+          <div class="brand-row">
+            <span class="brand-lbl" id="brandLbl">브랜드별</span>
+            <div class="brandbar" id="brandBar" role="group" aria-label="브랜드별 보기"></div>
+            <button class="brand-toggle" type="button" id="brandToggle" aria-expanded="false" aria-controls="brandFull">
+              <span id="brandToggleLbl">전체 브랜드 보기</span> <span class="n" id="brandTotal">0</span> <span class="ar" aria-hidden="true">▾</span>
+            </button>
+          </div>
+          <div class="brand-full" id="brandFull" hidden>
+            <div class="brand-full-head">
+              <label class="search brand-search" id="brandSearchBox">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+                <input type="search" id="brandSearch" placeholder="브랜드 이름 검색" aria-label="브랜드 검색" autocomplete="off">
+                <button class="clear" type="button" id="brandSearchClear" aria-label="브랜드 검색어 지우기">✕</button>
+              </label>
+              <span class="brand-full-meta" id="brandFullMeta"></span>
+              <button class="brand-close" type="button" id="brandClose">접기</button>
+            </div>
+            <div class="brand-grid" id="brandGrid" role="group" aria-label="전체 브랜드 목록"></div>
+            <div class="brand-empty" id="brandEmpty" hidden>검색한 브랜드가 없습니다.</div>
+          </div>
         </div>
         <div class="tools">
           <label class="search" id="searchBox">
@@ -539,7 +592,7 @@
 
     <div class="wrap">
       <div class="result-line">
-        <div><b id="resultCount">966</b>개 제품 <span id="resultScope"></span></div>
+        <div class="result-left"><b id="resultCount">966</b>개 제품 <span id="resultScope"></span><button class="reset-filters" type="button" id="resetFilters" hidden>전체 보기 초기화</button></div>
         <span class="hint">가격·설치 조건은 매장과 구성에 맞춰 견적서로 안내드립니다 · 품절 제품은 재입고 문의</span>
       </div>
       <div class="grid" id="grid" aria-live="polite"></div>
@@ -841,59 +894,91 @@ const CATS = [
   { key:'used',    label:'중고 · 전시',     desc:'중고 · 전시 제품' }
 ];
 
-/* ---------- 커피머신 브랜드 그룹 ----------
-   카드에는 원래 브랜드 표기를 그대로 두고, 목록에서만 같은 브랜드를 묶는다.
-   씨메/CIME, BFC/BFC ROYAL 은 같은 브랜드 라인으로 묶어 보여 준다. */
-const BRAND_ALIASES = [
-  { label:'씨메 (CIME)', slug:'cime', brands:['씨메','CIME'] },
-  { label:'BFC',         slug:'bfc',  brands:['BFC','BFC ROYAL'] }
-];
-const MACHINE_BRANDS = (() => {
-  const aliasOf = {};
-  BRAND_ALIASES.forEach(a => a.brands.forEach(b => { aliasOf[b] = a; }));
-  const map = new Map();
-  PRODUCTS.filter(p => p.cat === 'machine').forEach(p => {
-    const a = aliasOf[p.brand];
-    const label = a ? a.label : (p.brand || '기타');
-    if (!map.has(label)){
-      const slug = a ? a.slug : label.toLowerCase().replace(/[^a-z0-9가-힣]+/g, '-').replace(/^-+|-+$/g, '');
-      map.set(label, { label, slug: slug || ('brand-' + map.size), brands: [], items: [] });
-    }
-    const g = map.get(label);
-    if (g.brands.indexOf(p.brand) < 0) g.brands.push(p.brand);
-    g.items.push(p);
-  });
-  return Array.from(map.values())
-    .sort((x, y) => y.items.length - x.items.length || x.label.localeCompare(y.label, 'ko'));
-})();
-const machineBrand = key => (key === 'all' ? null : (MACHINE_BRANDS.find(g => g.slug === key) || null));
+/* ---------- 브랜드 정규화 · 목차 ----------
+   카드·상세 모달의 브랜드 표기는 원래 값을 그대로 두고, 목차와 필터에서만
+   영문/한글·대소문자·띄어쓰기·오타 표기를 하나로 묶는다.
+   (CIME→씨메, BFC ROYAL→BFC, CEADO→체아도, LAINOX→라이녹스 등) */
+const BRAND_ALIAS = {
+  'CIME': '씨메',
+  'BFC ROYAL': 'BFC',
+  'CEADO': '체아도',
+  'CARIMALI': '까리말리',
+  '메져': '메저',
+  '라마르조코': '라마르조꼬',
+  'Dr.coffee': '닥터커피',
+  '유니버셜': '유니버셜커피',
+  '콤팍': '컴팍',
+  '나이스3': '나이스',
+  '우성': '우성냉장고',
+  'Fiamma': '피암마',
+  'Alfredo': '알프레도',
+  'EASYSTER': '이지스터',
+  'ASTORIA': '아스토리아',
+  'STRONGHOLD': '스트롱홀드',
+  'LAINOX': '라이녹스',
+  'Promac': '프로맥',
+  'NUVO': '누보',
+  'CINOART': '치노아트',
+  'DOGE': '도제',
+  'MR.CAFE': '미스터카페',
+  '퍽(PUCK)': '퍽',
+  'microfilter': '마이크로필터',
+  '에프터눈': '애프터눈'
+};
+const BRAND_ALIAS_LC = {};
+Object.keys(BRAND_ALIAS).forEach(k => { BRAND_ALIAS_LC[k.toLowerCase()] = BRAND_ALIAS[k]; });
+const normBrand = raw => {
+  const b = String(raw == null ? '' : raw).trim().replace(/\s+/g, ' ');
+  if (!b) return '기타';
+  return BRAND_ALIAS[b] || BRAND_ALIAS_LC[b.toLowerCase()] || b;
+};
+const brandSlug = label => label.toLowerCase().replace(/[^a-z0-9가-힣]+/g, '-').replace(/^-+|-+$/g, '') || 'brand';
 
-/* ---------- 라이녹스 라인 그룹 ----------
-   같은 방식으로 카테고리 안의 라인(Naboo·Sapiens·Oracle·Neo·Icon·New Chill·The Hot)을 묶어 보여 준다. */
-const OVEN_LINES = (() => {
+/* 상품이 많은 순 → 가나다순. 오븐(라이녹스)은 라인별로 보여 준다. */
+const ALL_BRANDS = (() => {
   const map = new Map();
-  PRODUCTS.filter(p => p.cat === 'oven').forEach(p => {
-    const label = p.line || 'LAINOX';
-    if (!map.has(label)){
-      const slug = label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
-      map.set(label, { label, slug: slug || ('line-' + map.size), brands: [], items: [] });
-    }
+  PRODUCTS.forEach(p => {
+    const label = normBrand(p.brand);
+    if (!map.has(label)) map.set(label, { label, slug: brandSlug(label), items: [] });
     map.get(label).items.push(p);
   });
-  return Array.from(map.values());
+  return Array.from(map.values())
+    .sort((a,b) => b.items.length - a.items.length || a.label.localeCompare(b.label, 'ko'));
 })();
-const GROUPED_CATS = { machine: MACHINE_BRANDS, oven: OVEN_LINES };
-const groupOf = (cat, slug) => {
-  const gs = GROUPED_CATS[cat];
-  if (!gs || slug === 'all') return null;
-  return gs.find(g => g.slug === slug) || null;
-};
 
-const state = { cat:'all', brand:'all', q:'', sort:'pick', cart:[] };
+function brandGroups(){
+  if (state.cat === 'oven'){
+    const map = new Map();
+    PRODUCTS.filter(p => p.cat === 'oven').forEach(p => {
+      const label = p.line || 'LAINOX';
+      if (!map.has(label)) map.set(label, { label, slug: brandSlug(label), items: [] });
+      map.get(label).items.push(p);
+    });
+    return Array.from(map.values())
+      .sort((a,b) => b.items.length - a.items.length || a.label.localeCompare(b.label, 'ko'));
+  }
+  if (state.cat === 'all') return ALL_BRANDS;
+  const map = new Map();
+  ALL_BRANDS.forEach(g => {
+    const items = g.items.filter(p => p.cat === state.cat);
+    if (items.length) map.set(g.label, { label: g.label, slug: g.slug, items });
+  });
+  return Array.from(map.values())
+    .sort((a,b) => b.items.length - a.items.length || a.label.localeCompare(b.label, 'ko'));
+}
+
+/* 목차에서 묶는 키: 오븐 카테고리는 라인, 그 밖에는 정규화 브랜드 */
+function groupKeyOf(p){
+  return state.cat === 'oven' ? (p.line || 'LAINOX') : normBrand(p.brand);
+}
+
+const state = { cat:'all', brand:'all', q:'', sort:'pick', cart:[], brandOpen:false, brandQ:'' };
 
 /* ---------- utils ---------- */
 const $  = (s, el=document) => el.querySelector(s);
 const $$ = (s, el=document) => Array.from(el.querySelectorAll(s));
+const escHtml = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const escAttr = escHtml;
 const byId = id => PRODUCTS.find(p => p.id === id);
 const catOf = key => CATS.find(c => c.key === key) || CATS[0];
 const imgOf = p => p.img || IMAGES[p.id] || '';
@@ -917,7 +1002,7 @@ function renderTabs(){
 
 /* ---------- filtering ---------- */
 function sortList(list){
-  if (state.sort === 'brand') return list.slice().sort((a,b) => a.brand.localeCompare(b.brand,'ko') || a.name.localeCompare(b.name,'ko'));
+  if (state.sort === 'brand') return list.slice().sort((a,b) => normBrand(a.brand).localeCompare(normBrand(b.brand),'ko') || a.name.localeCompare(b.name,'ko'));
   if (state.sort === 'name')  return list.slice().sort((a,b) => a.name.localeCompare(b.name, 'ko'));
   return list;
 }
@@ -925,13 +1010,11 @@ function sortList(list){
 function filtered(){
   const q = state.q.trim().toLowerCase();
   let list = PRODUCTS.filter(p => state.cat === 'all' || p.cat === state.cat);
-  const g = groupOf(state.cat, state.brand);
-  if (g){
-    const ids = new Set(g.items.map(p => p.id));
-    list = list.filter(p => ids.has(p.id));
+  if (state.brand !== 'all'){
+    list = list.filter(p => groupKeyOf(p) === state.brand);
   }
   if (q){
-    list = list.filter(p => (p.name + ' ' + p.brand + ' ' + (p.line || '') + ' ' + (p.sub || '') + ' ' + catOf(p.cat).label).toLowerCase().includes(q));
+    list = list.filter(p => (p.name + ' ' + p.brand + ' ' + normBrand(p.brand) + ' ' + (p.line || '') + ' ' + (p.sub || '') + ' ' + catOf(p.cat).label).toLowerCase().includes(q));
   }
   return sortList(list);
 }
@@ -956,19 +1039,115 @@ function alignResults(){
   setTimeout(place, 140);
 }
 
-/* ---------- 브랜드 필터 바 ---------- */
+/* ---------- 브랜드별 목차 · 필터 바 ---------- */
+const TOP_BRAND_N = 15;
+const brandChipHTML = g =>
+  `<button class="brand-chip" type="button" data-brand="${escAttr(g.label)}" aria-pressed="${state.brand === g.label}">${escHtml(g.label)} <span class="n">(${g.items.length})</span></button>`;
+
 function renderBrandBar(){
-  const wrap = $('#brandWrap');
-  const groups = GROUPED_CATS[state.cat] || null;
-  wrap.hidden = !groups;
-  if (!groups) return;
-  $('#brandBar').setAttribute('aria-label', state.cat === 'oven' ? '라이녹스 라인별 보기' : '커피머신 브랜드별 보기');
-  const total = PRODUCTS.filter(p => p.cat === state.cat).length;
-  const chips = [`<button class="brand-chip" type="button" data-brand="all" aria-pressed="${state.brand === 'all'}">전체<span class="n">${total}</span></button>`];
-  groups.forEach(g => {
-    chips.push(`<button class="brand-chip" type="button" data-brand="${g.slug}" aria-pressed="${state.brand === g.slug}">${g.label}<span class="n">${g.items.length}</span></button>`);
-  });
-  $('#brandBar').innerHTML = chips.join('');
+  const groups = brandGroups();
+  const isOven = state.cat === 'oven';
+  const total = state.cat === 'all' ? PRODUCTS.length : PRODUCTS.filter(p => p.cat === state.cat).length;
+  $('#brandLbl').textContent = isOven ? '라인별' : '브랜드별';
+  $('#brandToggleLbl').textContent = isOven ? '전체 라인 보기' : '전체 브랜드 보기';
+  $('#brandBar').setAttribute('aria-label', isOven ? '라이녹스 라인별 보기' : '브랜드별 보기');
+  $('#brandGrid').setAttribute('aria-label', isOven ? '전체 라인 목록' : '전체 브랜드 목록');
+  $('#brandTotal').textContent = groups.length;
+
+  const top = groups.slice(0, TOP_BRAND_N);
+  const chips = [`<button class="brand-chip" type="button" data-brand="all" aria-pressed="${state.brand === 'all'}">전체 <span class="n">(${total})</span></button>`]
+    .concat(top.map(brandChipHTML));
+  const bar = $('#brandBar');
+  bar.innerHTML = chips.join('');
+  const activeChip = bar.querySelector('.brand-chip[aria-pressed="true"]');
+  if (activeChip && bar.scrollWidth > bar.clientWidth){
+    bar.scrollLeft = Math.max(0, activeChip.offsetLeft - (bar.clientWidth - activeChip.offsetWidth) / 2);
+  }
+
+  $('#brandToggle').setAttribute('aria-expanded', String(state.brandOpen));
+  $('#brandFull').hidden = !state.brandOpen;
+  const controls = document.querySelector('.controls');
+  if (controls) controls.classList.toggle('brand-open', state.brandOpen);
+
+  const bq = state.brandQ.trim().toLowerCase();
+  const shown = bq ? groups.filter(g => g.label.toLowerCase().includes(bq)) : groups;
+  const box = $('#brandSearchBox');
+  if (box) box.classList.toggle('has-value', state.brandQ.length > 0);
+  $('#brandFullMeta').textContent = bq
+    ? `‘${state.brandQ.trim()}’ 검색결과 ${shown.length}개`
+    : `${groups.length}개 ${isOven ? '라인' : '브랜드'} · 많은 순`;
+  $('#brandGrid').innerHTML = shown.map(brandChipHTML).join('');
+  $('#brandEmpty').hidden = shown.length > 0;
+}
+
+function setBrandOpen(open){
+  state.brandOpen = !!open;
+  if (!state.brandOpen){
+    state.brandQ = '';
+    const bs = $('#brandSearch');
+    if (bs) bs.value = '';
+  }
+  renderBrandBar();
+}
+
+/* ---------- URL 해시 연동 (#catalog?cat=…&brand=…&q=…) ---------- */
+function syncHash(){
+  const params = new URLSearchParams();
+  if (state.cat !== 'all') params.set('cat', state.cat);
+  if (state.brand !== 'all') params.set('brand', state.brand);
+  if (state.q.trim()) params.set('q', state.q.trim());
+  const qs = params.toString();
+  const isOurs = location.hash.indexOf('#catalog?') === 0;
+  if (!qs && !isOurs) return;
+  const url = qs ? ('#catalog?' + qs) : (location.pathname + location.search);
+  try { history.replaceState(null, '', url); } catch(e){}
+}
+
+function applyHash(){
+  const h = location.hash;
+  if (h.indexOf('#catalog?') !== 0) return false;
+  const params = new URLSearchParams(h.slice('#catalog?'.length));
+  const cat = params.get('cat');
+  state.cat = (cat && CATS.some(c => c.key === cat)) ? cat : 'all';
+  state.brand = params.get('brand') || 'all';
+  state.q = params.get('q') || '';
+  state.brandQ = '';
+  const bs = $('#brandSearch');
+  if (bs) bs.value = '';
+  state.brand = brandGroups().some(g => g.label === state.brand) ? state.brand : 'all';
+  $('#searchInput').value = state.q;
+  $('#searchBox').classList.toggle('has-value', state.q.length > 0);
+  renderTabs();
+  renderBrandBar();
+  render();
+  return true;
+}
+
+function setCat(cat){
+  if (!CATS.some(c => c.key === cat)) cat = 'all';
+  state.cat = cat;
+  if (state.brand !== 'all' && !brandGroups().some(g => g.label === state.brand)) state.brand = 'all';
+  $$('#tabs .tab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.cat === state.cat)));
+  renderBrandBar();
+  render();
+  alignResults();
+}
+
+function resetFilters(scrollTop){
+  state.cat = 'all'; state.brand = 'all'; state.q = ''; state.brandQ = '';
+  state.brandOpen = false;
+  $('#searchInput').value = '';
+  $('#searchBox').classList.remove('has-value');
+  const bs = $('#brandSearch');
+  if (bs) bs.value = '';
+  $$('#tabs .tab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.cat === 'all')));
+  renderBrandBar();
+  render();
+  if (scrollTop === false) alignResults();
+  else {
+    const catalog = $('#catalog');
+    window.scrollTo({ top: Math.max(0, catalog ? catalog.offsetTop : 0), behavior: 'smooth' });
+  }
 }
 
 /* ---------- card ---------- */
@@ -1009,17 +1188,22 @@ function card(p){
 function render(){
   const list = filtered();
   const grid = $('#grid');
-  const catGroups = GROUPED_CATS[state.cat] || null;
-  const grouped = !!catGroups && !state.q.trim();
+  const grouped = !state.q.trim() && list.length > 0;
 
   if (grouped){
-    const groups = (state.brand === 'all' ? catGroups : catGroups.filter(g => g.slug === state.brand))
-      .map(g => ({ label: g.label, slug: g.slug, list: sortList(g.items) }))
-      .filter(g => g.list.length);
+    const order = brandGroups();
+    const byLabel = new Map();
+    list.forEach(p => {
+      const key = groupKeyOf(p);
+      if (!byLabel.has(key)) byLabel.set(key, []);
+      byLabel.get(key).push(p);
+    });
+    const sections = order.filter(g => byLabel.has(g.label))
+      .map(g => ({ label: g.label, slug: g.slug, list: sortList(byLabel.get(g.label)) }));
     grid.className = 'brand-groups';
-    grid.innerHTML = groups.map(g => `
-      <section class="brand-sec" id="brand-${g.slug}" aria-label="${g.label}">
-        <div class="brand-head"><h3>${g.label}</h3><span class="bn">${g.list.length}개</span></div>
+    grid.innerHTML = sections.map(g => `
+      <section class="brand-sec" id="brand-${g.slug}" aria-label="${escAttr(g.label)}">
+        <div class="brand-head"><h3>${escHtml(g.label)}</h3><span class="bn">${g.list.length}개</span><button class="b-top" type="button" data-top>↑ 목차</button></div>
         <div class="grid">${g.list.map(card).join('')}</div>
       </section>`).join('');
     $('#emptyState').hidden = true;
@@ -1032,12 +1216,12 @@ function render(){
   $('#resultCount').textContent = list.length;
   const scope = [];
   if (state.cat !== 'all') scope.push(catOf(state.cat).label);
-  if (state.brand !== 'all'){
-    const g = groupOf(state.cat, state.brand);
-    if (g) scope.push(g.label);
-  }
+  if (state.brand !== 'all') scope.push(state.brand);
+  if (state.q.trim()) scope.push('검색 ‘' + state.q.trim() + '’');
   $('#resultScope').textContent = scope.length ? ' · ' + scope.join(' · ') : '';
   $('#stat-products').textContent = PRODUCTS.length;
+  $('#resetFilters').hidden = !(state.cat !== 'all' || state.brand !== 'all' || state.q.trim());
+  syncHash();
 }
 
 /* ---------- detail modal ---------- */
@@ -1232,32 +1416,34 @@ document.addEventListener('click', e => {
 
   const tab = t.closest('[data-cat]');
   if (tab){
-    state.cat = tab.dataset.cat;
-    state.brand = 'all';
-    $$('#tabs .tab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.cat === state.cat)));
-    renderBrandBar();
-    render();
-    alignResults();
+    setCat(tab.dataset.cat);
     return;
   }
 
   const jump = t.closest('[data-jump]');
   if (jump){
-    state.cat = jump.dataset.jump;
-    state.brand = 'all';
-    $$('#tabs .tab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.cat === state.cat)));
-    renderBrandBar();
-    render();
-    alignResults();
+    e.preventDefault();
+    setCat(jump.dataset.jump);
+    const catalog = $('#catalog');
+    window.scrollTo({ top: Math.max(0, catalog ? catalog.offsetTop : 0), behavior: 'smooth' });
     return;
   }
 
   const brandChip = t.closest('[data-brand]');
   if (brandChip){
-    state.brand = brandChip.dataset.brand;
-    renderBrandBar();
+    const b = brandChip.dataset.brand;
+    state.brand = (b === 'all' || b === state.brand) ? 'all' : b;
+    setBrandOpen(false);
     render();
     alignResults();
+    return;
+  }
+
+  const topBtn = t.closest('[data-top]');
+  if (topBtn){
+    e.preventDefault();
+    const catalog = $('#catalog');
+    window.scrollTo({ top: Math.max(0, catalog ? catalog.offsetTop : 0), behavior: 'smooth' });
     return;
   }
 
@@ -1315,6 +1501,17 @@ $('#searchClear').addEventListener('click', () => {
   $('#searchBox').classList.remove('has-value');
   render(); $('#searchInput').focus();
 });
+$('#brandToggle').addEventListener('click', () => setBrandOpen(!state.brandOpen));
+$('#brandClose').addEventListener('click', () => { setBrandOpen(false); $('#brandToggle').focus(); });
+$('#brandSearch').addEventListener('input', e => {
+  state.brandQ = e.target.value;
+  renderBrandBar();
+});
+$('#brandSearchClear').addEventListener('click', () => {
+  state.brandQ = ''; $('#brandSearch').value = '';
+  renderBrandBar(); $('#brandSearch').focus();
+});
+$('#resetFilters').addEventListener('click', () => resetFilters(true));
 $('#sortSelect').addEventListener('change', e => { state.sort = e.target.value; render(); });
 $('#detailAdd').addEventListener('click', () => { if (detailId) { addToCart(detailId); hideOverlays(); } });
 
@@ -1356,11 +1553,19 @@ function initReveal(){
 /* ---------init ---------- */
 $('#year').textContent = new Date().getFullYear();
 loadCart();
-renderTabs();
-renderBrandBar();
-render();
+const hasHashFilter = applyHash();
+if (!hasHashFilter){
+  renderTabs();
+  renderBrandBar();
+  render();
+}
 renderCart();
 initReveal();
+if (hasHashFilter) setTimeout(alignResults, 60);
+
+window.addEventListener('hashchange', () => {
+  if (applyHash()) alignResults();
+});
 </script>
 </body>
 </html>
