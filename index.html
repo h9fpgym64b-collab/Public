@@ -552,6 +552,38 @@
     .detail-opts li{flex-direction:column;gap:2px}
     .detail-opts .ov-meta{text-align:left;white-space:normal}
   }
+  /* ---------- 제티노(JETINNO) 관리 가이드 ---------- */
+  #jetinno-guide{scroll-margin-top:96px}
+  .jet-guide{display:grid;grid-template-columns:104px 1fr auto;align-items:center;gap:22px;margin-top:20px;background:var(--cream);border:1px solid var(--line);border-radius:var(--radius);padding:20px 24px;transition:border-color .2s,box-shadow .2s}
+  .jet-guide:hover{border-color:var(--line-2);box-shadow:var(--shadow-sm)}
+  .jg-thumb{display:block;width:104px;height:104px;border-radius:14px;overflow:hidden;border:1px solid var(--line-2);background:var(--ink);flex:none}
+  .jg-thumb img{width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:transform .4s cubic-bezier(.2,.7,.3,1)}
+  .jg-thumb:hover img{transform:scale(1.05)}
+  .jg-txt{min-width:0}
+  .jg-txt .sec-kicker{margin-bottom:6px}
+  .jg-txt h3{font-size:18px;font-weight:800;letter-spacing:-.02em;line-height:1.35;margin-bottom:6px}
+  .jg-txt p{font-size:13.5px;color:var(--muted);line-height:1.7;max-width:62ch}
+  .jg-actions{display:flex;gap:9px;flex-wrap:wrap;justify-content:flex-end}
+  .jg-actions small{font-size:11.5px;font-weight:700;opacity:.72;margin-left:1px}
+  .detail-guide{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px;margin:14px 0 2px;padding:12px 14px;border:1px solid #EAD9BE;background:var(--bronze-soft);border-radius:12px}
+  .detail-guide[hidden]{display:none}
+  .dg-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .dg-txt .dg-kicker{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--bronze);font-weight:800}
+  .dg-txt b{font-size:13.5px;font-weight:800;letter-spacing:-.015em;color:var(--ink)}
+  .dg-txt span{font-size:11.5px;color:var(--ink-3);line-height:1.5}
+  .dg-btns{display:flex;gap:7px;flex-wrap:wrap}
+  .dg-btns .btn{padding:7px 12px;font-size:12.5px}
+  .dg-btns a:focus-visible,.jg-actions a:focus-visible,.jg-thumb:focus-visible{outline:2px solid var(--bronze);outline-offset:2px}
+  @media(max-width:860px){
+    .jet-guide{grid-template-columns:72px 1fr;gap:14px 16px;padding:18px}
+    .jg-thumb{width:72px;height:72px;border-radius:12px}
+    .jg-actions{grid-column:1/-1;justify-content:flex-start}
+  }
+  @media(max-width:680px){
+    .jg-txt h3{font-size:16.5px}
+    .dg-btns{width:100%}
+    .dg-btns .btn{flex:1}
+  }
 </style>
 </head>
 <body>
@@ -703,6 +735,20 @@
           <p>커피머신·그라인더·제빙기 관리와 소모품(필터·세정제) 공급을 이어서 챙깁니다.</p>
         </div>
       </div>
+      <div class="jet-guide reveal" id="jetinno-guide">
+        <a class="jg-thumb" href="assets/guides/jetinno-guide.png" target="_blank" rel="noopener" aria-label="제티노(JETINNO) 관리 가이드 이미지 새 창으로 보기">
+          <img src="assets/guides/jetinno-guide-thumb.jpg" alt="제티노(JETINNO) 관리 가이드 미리보기" width="104" height="104" loading="lazy">
+        </a>
+        <div class="jg-txt">
+          <div class="sec-kicker">JETINNO Care Guide</div>
+          <h3>제티노(JETINNO) 관리 가이드</h3>
+          <p>매일 헹굼 · 브루어 청소(약 15분) · 디스케일 · 그라인더·브로잉 경보 재설정 · 물 필터 알림 끄기까지 한 장으로 정리했습니다. 제티노 전자동 머신 상세 화면에서도 바로 열 수 있습니다.</p>
+        </div>
+        <div class="jg-actions">
+          <a class="btn btn-dark" href="assets/guides/jetinno-guide.png" target="_blank" rel="noopener">가이드 이미지 보기</a>
+          <a class="btn btn-ghost" href="assets/guides/jetinno-guide.pdf" download="제티노_관리_가이드_통합본.pdf">통합 PDF 다운로드<small>5쪽</small></a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -848,6 +894,7 @@
           <li>F. 0504-404-3554</li>
           <li><a href="mailto:hjkms@naver.com">hjkms@naver.com</a></li>
           <li><a href="#b2b">B2B · 프랜차이즈 상담</a></li>
+          <li><a href="#jetinno-guide">제티노 관리 가이드</a></li>
           <li><a href="https://smartstore.naver.com/universalcaffe" target="_blank" rel="noopener">네이버 스마트스토어</a></li>
           <li><a href="http://universalcaffe.co.kr/" target="_blank" rel="noopener">universalcaffe.co.kr</a></li>
         </ul>
@@ -898,6 +945,17 @@
         <dl class="spec" id="detailSpec"></dl>
         <div class="detail-opts" id="detailOpts" hidden><h4>옵션 · 구성<span id="detailOptsCount"></span></h4><ul id="detailOptsList"></ul></div>
         <div class="detail-pdf" id="detailPdf" hidden></div>
+        <div class="detail-guide" id="detailGuide" hidden>
+          <div class="dg-txt">
+            <span class="dg-kicker">JETINNO Care Guide</span>
+            <b>제티노(JETINNO) 관리 가이드</b>
+            <span>매일 헹굼 · 브루어 청소 · 디스케일 · 경보 재설정 · 물 필터 알림</span>
+          </div>
+          <div class="dg-btns">
+            <a class="btn btn-ghost btn-sm" href="assets/guides/jetinno-guide.png" target="_blank" rel="noopener">가이드 이미지 보기</a>
+            <a class="btn btn-dark btn-sm" href="assets/guides/jetinno-guide.pdf" target="_blank" rel="noopener">통합 PDF (5쪽)</a>
+          </div>
+        </div>
         <div class="detail-actions">
           <button class="btn btn-dark" type="button" id="detailAdd">견적 담기</button>
           <a class="btn btn-ghost" id="detailLink" href="#" target="_blank" rel="noopener">제품 정보 보기</a>
@@ -1446,6 +1504,8 @@ function openDetail(id){
     pdfBox.hidden = false;
     pdfBox.innerHTML = '<span>제원표 PDF</span>' + pdfLinks;
   } else { pdfBox.hidden = true; pdfBox.innerHTML = ''; }
+  const guideBox = $('#detailGuide');
+  if (guideBox) guideBox.hidden = !isJetinno(p);
   const noteEl = $('#detailNote');
   if (noteEl){
     noteEl.textContent = '가격과 설치 조건은 매장 규모·수량·현장 조건에 맞춰 견적서로 안내드립니다. 상담·견적은 T. 02-3663-3554 · 010-9294-3554 로 연락 주세요.';
