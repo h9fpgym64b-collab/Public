@@ -1101,10 +1101,14 @@ function renderTabs(){
 /* ---------- 기본(추천순) 진열 순서 ----------
    전체·추천순 첫 화면은 ① 스마트 음료 제조기 → ② 유니버셜커피 로스팅 원두
    → ③ WMF 커피머신 → ④ 제티노(Jetinno) → ⑤ 나머지 전체 랜덤(Fisher-Yates, 페이지 로드 시 1회 섞어 세션 동안 유지)
-   → ⑥ 생두(로스팅 안 한 원두) 맨 끝(1,427~1,444번째). 생두는 앞쪽에 절대 노출하지 않는다.
+   → ⑥ 생두(로스팅 안 한 원두) 맨 끝(1,418~1,444번째, 27종). 생두는 앞쪽에 절대 노출하지 않는다.
+   생두 = 이름·분류가 '생두'인 엘스커피 18종 + 이름은 '원두'지만 대표 사진이 생두(미로스팅 그린빈)인
+   레전드커피 9종(과테말라 SHB·코스타리카 SHB·브라질 산토스 NO.2·베트남 로부스타 G1·콜롬비아 엑셀소·
+   콜롬비아 슈프리모·만다린 G1·케냐 AA·모카 예가체프). 2026-12-29 커피원두 68종 대표 이미지 전수 판별.
    카테고리 탭·검색에서도 추천순이면 같은 순서(우선 그룹 → 랜덤 → 생두 맨 끝)로 평면 진열하고,
    브랜드 필터(브랜드별 묶음)·브랜드순·이름순·라이녹스 오븐(라인별 묶음)은 기존 그대로 둔다. */
-const isGreenBean    = p => p.cat === 'bean' && /생두|그린빈|green\s*bean|unroast|로스팅\s*안\s*한|생원두|생커피/i.test((p.sub || '') + ' ' + (p.name || ''));
+const GREEN_BEAN_IDS = new Set(['lg102','lg101','lg100','lg99','lg98','lg97','lg96','lg95','lg94']); /* 이름은 '원두'지만 대표 사진이 생두(그린빈) — 사진 전수 판별 */
+const isGreenBean    = p => p.cat === 'bean' && (GREEN_BEAN_IDS.has(p.id) || /생두|그린빈|green\s*bean|unroast|로스팅\s*안\s*한|생원두|생커피/i.test((p.sub || '') + ' ' + (p.name || '')));
 const isSmartDrink   = p => /스마트\s*음료|음료\s*자동\s*제조기|음료\s*제조기|음료제조기/i.test((p.name || '') + ' ' + (p.sub || '') + ' ' + (p.brand || ''));
 const isUnivBean     = p => p.cat === 'bean' && /유니버셜/.test((p.brand || '') + ' ' + (p.name || '')) && !isGreenBean(p);
 const isWmfMachine   = p => p.cat === 'machine' && /wmf/i.test((p.brand || '') + ' ' + (p.name || ''));
